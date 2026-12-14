@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:_246k_PR39"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="650" Width="1200"
+        Background="#f3f5f7" FontFamily="Segoe UI">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -36,117 +37,174 @@
             </Grid>
         </Border>
 
-        <!-- 2. Основной контент -->
+        <!-- 2. Основной контент (2 колонки: слева панель, справа таблица) -->
         <Grid Grid.Row="1" Margin="20">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320"/>
+                <!-- Левая часть: панель редактирования -->
+                <ColumnDefinition Width="*"/>
+                <!-- Правая часть: таблица и фильтры -->
+            </Grid.ColumnDefinitions>
+
+            <!-- ЛЕВАЯ ЧАСТЬ: Панель управления -->
+            <Border Grid.Column="0" Background="White" BorderBrush="#d0d0d0" BorderThickness="1" Padding="15" Margin="0,0,20,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Управление оборудованием"
+                               FontSize="18" FontWeight="Bold" Foreground="#1A3B5C"
+                               Margin="0,0,0,15"/>
+
+                    <StackPanel Grid.Row="1">
+                        <TextBlock Text="Название" Margin="0,0,0,3" Foreground="#333"/>
+                        <TextBox x:Name="TitleInput" Padding="5" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Категория" Margin="0,0,0,3" Foreground="#333"/>
+                        <TextBox x:Name="CategoryInput" Padding="5" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Серийный номер" Margin="0,0,0,3" Foreground="#333"/>
+                        <TextBox x:Name="SerialInput" Padding="5" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Цена за сутки" Margin="0,0,0,3" Foreground="#333"/>
+                        <TextBox x:Name="PriceInput" Padding="5" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Описание" Margin="0,0,0,3" Foreground="#333"/>
+                        <TextBox x:Name="DescriptionInput" Padding="5" Height="60"
+                                 TextWrapping="Wrap" AcceptsReturn="True"
+                                 VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                        <Button Content="Добавить" x:Name="AddButton" Click="Add_Click"
+                                Padding="12,6" Margin="0,0,8,0" Background="#4CAF50" Foreground="White" BorderThickness="0"/>
+                        <Button Content="Изменить" x:Name="EditButton" Click="Edit_Click"
+                                Padding="12,6" Margin="0,0,8,0" Background="#2196F3" Foreground="White" BorderThickness="0"/>
+                        <Button Content="Удалить" x:Name="DeleteButton" Click="Delete_Click"
+                                Padding="12,6" Background="#D32F2F" Foreground="White" BorderThickness="0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ПРАВАЯ ЧАСТЬ: Таблица и фильтры -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- Кнопки статуса -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Фильтры -->
+                    <RowDefinition Height="*"/>
+                    <!-- Таблица -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Кнопка подробнее -->
+                </Grid.RowDefinitions>
+
                 <!-- Кнопки статуса -->
-                <RowDefinition Height="Auto"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                    <Button Content="Все записи" Padding="15,5" Margin="0,0,10,0" Background="White" BorderBrush="#ccc" Click="GetAll_Click"/>
+                    <Button Content="Свободные" Padding="15,5" Margin="0,0,10,0" Background="White" BorderBrush="#ccc"/>
+                    <Button Content="В аренде" Padding="15,5" Background="White" BorderBrush="#ccc"/>
+                </StackPanel>
+
                 <!-- Фильтры -->
-                <RowDefinition Height="*"/>
-                <!-- Таблица -->
-                <RowDefinition Height="Auto"/>
-                <!-- Кнопка подробнее -->
-            </Grid.RowDefinitions>
+                <Grid Grid.Row="1" Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-            <!-- Кнопки статуса -->
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                <Button Content="Все записи" Padding="15,5" Margin="0,0,10,0" Background="White" BorderBrush="#ccc"/>
-                <Button Content="Свободные" Padding="15,5" Margin="0,0,10,0" Background="White" BorderBrush="#ccc"/>
-                <Button Content="В аренде" Padding="15,5" Background="White" BorderBrush="#ccc"/>
-            </StackPanel>
+                    <!-- Категория -->
+                    <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                        <TextBlock Text="Категория" Margin="0,0,0,5" Foreground="#333"/>
+                        <ComboBox x:Name="listCat" Width="150" Padding="5"/>
+                    </StackPanel>
 
-            <!-- Фильтры -->
-            <Grid Grid.Row="1" Margin="0,0,0,15">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="1" Margin="0,0,15,0" VerticalAlignment="Bottom">
+                        <TextBlock Text=" " Margin="0,0,0,5"/>
+                        <Button Content="По категории" Padding="15,5"
+                                Background="White"
+                                BorderBrush="#ccc"
+                                Click="FilterCat_Click"/>
+                    </StackPanel>
 
-                <!-- Категория -->
-                <StackPanel Grid.Column="0" Margin="0,0,15,0">
-                    <TextBlock Text="Категория" Margin="0,0,0,5" Foreground="#333"/>
-                    <ComboBox Width="150" Padding="5">
-                        <ComboBoxItem Content="VR" IsSelected="True"/>
-                        <ComboBoxItem Content="Дроны"/>
-                        <ComboBoxItem Content="Все"/>
-                    </ComboBox>
-                </StackPanel>
+                    <!-- Цена -->
+                    <StackPanel Grid.Column="2" Margin="0,0,15,0">
+                        <TextBlock Text="Цена до, ₽/сутки" Margin="0,0,0,5" Foreground="#333"/>
+                        <TextBox x:Name="txtPrice" Width="100" Text="1000" Padding="5"/>
+                    </StackPanel>
 
-                <StackPanel Grid.Column="1" Margin="0,0,15,0" VerticalAlignment="Bottom">
-                    <TextBlock Text=" " Margin="0,0,0,5"/>
-                    <Button Content="По категории" Padding="15,5" Background="White" BorderBrush="#ccc"/>
-                </StackPanel>
+                    <StackPanel Grid.Column="3" VerticalAlignment="Bottom">
+                        <TextBlock Text=" " Margin="0,0,0,5"/>
+                        <Button Content="По цене" Padding="15,5"
+                                Background="White"
+                                BorderBrush="#ccc"
+                                Click="FilterPrice_Click"/>
+                    </StackPanel>
+                </Grid>
 
-                <!-- Цена -->
-                <StackPanel Grid.Column="2" Margin="0,0,15,0">
-                    <TextBlock Text="Цена до, ₽/сутки" Margin="0,0,0,5" Foreground="#333"/>
-                    <TextBox Width="100" Text="1000" Padding="5"/>
-                </StackPanel>
+                <!-- Таблица (DataGrid) -->
+                <DataGrid Grid.Row="2"
+                          x:Name="tableEq"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          RowHeaderWidth="0"
+                          Background="White"
+                          BorderBrush="#d0d0d0"
+                          BorderThickness="1"
+                          AlternatingRowBackground="#f9fbff"
+                          CanUserResizeRows="False"
+                          CanUserAddRows="False">
 
-                <StackPanel Grid.Column="3" VerticalAlignment="Bottom">
-                    <TextBlock Text=" " Margin="0,0,0,5"/>
-                    <Button Content="По цене" Padding="15,5" Background="White" BorderBrush="#ccc"/>
-                </StackPanel>
+                    <DataGrid.Resources>
+                        <!-- Стиль заголовков -->
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#E6EEF5"/>
+                            <Setter Property="Foreground" Value="#1A3B5C"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                            <Setter Property="BorderBrush" Value="#d0d0d0"/>
+                        </Style>
+                        <!-- Стиль ячеек -->
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="DataGridCell">
+                                        <Border Padding="{TemplateBinding Padding}" Background="Transparent">
+                                            <ContentPresenter VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </DataGrid.Resources>
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
+                        <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="120"/>
+                        <DataGridTextColumn Header="Серийный №" Binding="{Binding SerialNumber}" Width="150"/>
+                        <DataGridTextColumn Header="₽/сутки" Binding="{Binding PricePerDay}" Width="100"/>
+                        <DataGridTextColumn Header="В аренде" Binding="{Binding IsRented}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Кнопка Подробнее -->
+                <Button Grid.Row="3" Content="Подробнее" HorizontalAlignment="Left"
+                        Margin="0,15,0,0" Padding="20,8" Background="#E6EEF5"
+                        BorderBrush="#b0c4de" Foreground="#1A3B5C" Click="About_Click"/>
             </Grid>
-
-            <!-- Таблица (DataGrid) -->
-            <DataGrid Grid.Row="2"
-                      AutoGenerateColumns="False"
-                      IsReadOnly="True"
-                      HeadersVisibility="Column"
-                      GridLinesVisibility="Horizontal"
-                      RowHeaderWidth="0"
-                      Background="White"
-                      BorderBrush="#d0d0d0"
-                      BorderThickness="1"
-                      AlternatingRowBackground="#f9fbff"
-                      CanUserResizeRows="False"
-                      CanUserAddRows="False">
-
-                <DataGrid.Resources>
-                    <!-- Стиль заголовков -->
-                    <Style TargetType="DataGridColumnHeader">
-                        <Setter Property="Background" Value="#E6EEF5"/>
-                        <Setter Property="Foreground" Value="#1A3B5C"/>
-                        <Setter Property="FontWeight" Value="Bold"/>
-                        <Setter Property="Padding" Value="10,8"/>
-                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
-                        <Setter Property="BorderBrush" Value="#d0d0d0"/>
-                    </Style>
-                    <!-- Стиль ячеек -->
-                    <Style TargetType="DataGridCell">
-                        <Setter Property="Padding" Value="10,8"/>
-                        <Setter Property="BorderThickness" Value="0"/>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="DataGridCell">
-                                    <Border Padding="{TemplateBinding Padding}" Background="Transparent">
-                                        <ContentPresenter VerticalAlignment="Center"/>
-                                    </Border>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-                </DataGrid.Resources>
-
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
-                    <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
-                    <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="120"/>
-                    <DataGridTextColumn Header="Серийный №" Binding="{Binding SerialNumber}" Width="150"/>
-                    <DataGridTextColumn Header="₽/сутки" Binding="{Binding PricePerDay}" Width="100"/>
-                    <DataGridTextColumn Header="В аренде" Binding="{Binding IsRented}" Width="100"/>
-                </DataGrid.Columns>
-            </DataGrid>
-
-            <!-- Кнопка Подробнее -->
-            <Button Grid.Row="3" Content="Подробнее" HorizontalAlignment="Left"
-                    Margin="0,15,0,0" Padding="20,8" Background="#E6EEF5"
-                    BorderBrush="#b0c4de" Foreground="#1A3B5C"/>
         </Grid>
 
         <!-- 3. Футер -->

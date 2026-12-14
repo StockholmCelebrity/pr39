@@ -1,4 +1,7 @@
-﻿using System.Text;
+﻿using _246k_PR39.Models;
+using System.Net.Http;
+using System.Net.Http.Json;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -16,9 +19,106 @@ namespace _246k_PR39
     /// </summary>
     public partial class MainWindow : Window
     {
+
+        private static readonly HttpClient
+            client = new()
+            {
+                BaseAddress = new Uri("http://172.16.0.13:5000/"),
+                Timeout = TimeSpan.FromSeconds(10)
+            };
+
+        // Относительный маршрут
+        // api/games
+
+
         public MainWindow()
         {
             InitializeComponent();
+            client.DefaultRequestHeaders.Add("X-Student-Id", "student77");
+
+            LoadAll();
         }
+
+
+        async Task LoadAll()
+        {
+            var result = await client.
+                GetFromJsonAsync<ApiResponse<List<Equipment>>>("api/equipment");
+
+            if (result.Success == false)
+            {
+                MessageBox.Show(result.Message);
+                return;
+            }
+
+            tableEq.ItemsSource = result.Data;
+
+            FooterText.Text = $"Получено записей: {result.Data.Count}";
+
+            var r_cat = await client.
+                GetFromJsonAsync<ApiResponse<List<string>>>("api/categories");
+
+            listCat.ItemsSource = r_cat.Data;
+        }
+
+
+        async private void GetAll_Click(object sender, RoutedEventArgs e)
+        {
+            LoadAll();
+        }
+
+        async private void FilterCat_Click(object sender, RoutedEventArgs e)
+        {
+            string cat = listCat.SelectedItem.ToString();
+            var result = await client.
+                GetFromJsonAsync<ApiResponse<List<Equipment>>>
+                ($"api/equipment/search?category={cat}");
+
+            tableEq.ItemsSource = result.Data;
+            FooterText.Text = $"Получено записей: {result.Data.Count}";
+        }
+
+        async private void FilterPrice_Click(object sender, RoutedEventArgs e)
+        {
+            int price = Convert.ToInt32(txtPrice.Text);
+
+            var result = await client.
+                GetFromJsonAsync<ApiResponse<List<Equipment>>>
+                ($"api/equipment/filter?maxPrice={price}");
+
+            tableEq.ItemsSource = result.Data;
+            FooterText.Text = $"Получено записей: {result.Data.Count}";
+        }
+
+        async private void About_Click(object sender, RoutedEventArgs e)
+        {
+            if (tableEq.SelectedItem is Equipment eq)
+            {
+                var result = await client.
+                GetFromJsonAsync<ApiResponse<Equipment>>
+                ($"api/equipment/{eq.Id}");
+
+                MessageBox.Show($"{result.Data.Title}\n" +
+                    $"{result.Data.Description}");
+            }
+        }
+
+
+        async private void AddButton(object sender, RoutedEventArgs e)
+        {
+      
+        }
+
+        async private void EditButton(object sender, RoutedEventArgs e)
+        {
+           
+        }
+
+        async private void DeleteButton(object sender, RoutedEventArgs e)
+        {
+          
+        }
+
+
     }
 }
