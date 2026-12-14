@@ -104,17 +104,17 @@ namespace _246k_PR39
         }
 
 
-        async private void AddButton(object sender, RoutedEventArgs e)
+        async private void Add_Click(object sender, RoutedEventArgs e)
         {
       
         }
 
-        async private void EditButton(object sender, RoutedEventArgs e)
+        async private void Edit_Click(object sender, RoutedEventArgs e)
         {
            
         }
 
-        async private void DeleteButton(object sender, RoutedEventArgs e)
+        async private void Delete_Click(object sender, RoutedEventArgs e)
         {
           
         }
