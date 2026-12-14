@@ -116,9 +116,43 @@ namespace _246k_PR39
 
         async private void Delete_Click(object sender, RoutedEventArgs e)
         {
-          
+            if (tableEq.SelectedItem is Equipment eq)
+            {
+                var response = await client.
+                    DeleteAsync
+                    ($"api/equipment/{eq.Id}");
+
+                if ((int)response.StatusCode == 409)
+                {
+                    MessageBox.Show("Арендованные оборудования удалять нельзя");
+                    return;
+                }
+
+
+
+                var result = await response.Content.
+                      ReadFromJsonAsync<ApiResponse<object>>();
+
+                if (result.Success == true)
+                    MessageBox.Show(result.Message);
+                LoadAll();
+            }
         }
 
+
+        
+
+        private void tableEq_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (tableEq.SelectedItem is Equipment eq)
+            {
+                TitleInput.Text = eq.Title;
+                CategoryInput.Text = eq.Category;
+                SerialInput.Text = eq.SerialNumber;
+                DescriptionInput.Text = eq.Description;
+
+            }
+        }
 
     }
 }

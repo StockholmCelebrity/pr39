@@ -162,7 +162,8 @@
                           BorderThickness="1"
                           AlternatingRowBackground="#f9fbff"
                           CanUserResizeRows="False"
-                          CanUserAddRows="False">
+                          CanUserAddRows="False"
+                          SelectionChanged="tableEq_SelectionChanged">
 
                     <DataGrid.Resources>
                         <!-- Стиль заголовков -->
